@@ -6,7 +6,22 @@
     zh: {
       'app.title': '在线机器人关节顺序检查工具',
       'app.subtitle': '比较 URDF / MJCF 在各仿真器 / 框架中的关节顺序',
-      'ui.theme': '切换主题',
+      'ui.skip': '跳到正文',
+      'ui.theme': '切换主题 (Ctrl+Shift+L)',
+      'nav.load': '载入模型',
+      'nav.compare': '对比结果',
+      'nav.rules': '框架规则',
+
+      'hero.kicker': '[00] URDF · MJCF · 8 大框架关节顺序对照',
+      'hero.ctaLoad': '载入 URDF / MJCF',
+      'hero.ctaSample': '试用 Unitree G1 示例',
+      'hero.specimenBadge': '静默错位',
+      'hero.factFwLabel': '支持框架',
+      'hero.factFwVal': '8 大仿真器与 ROS 2',
+      'hero.factFmtLabel': '输入格式',
+      'hero.factFmtVal': 'URDF · MJCF (.xml)',
+      'hero.factRunLabel': '运行方式',
+      'hero.factRunVal': '纯浏览器本地解析',
 
       'intro.title': '同一个模型，不同框架，未必是同一个关节顺序',
       'intro.lead': 'URDF 本身<b>不定义关节顺序</b>，每个框架按自己的规则排：Isaac Gym 深度优先，Isaac Sim / Isaac Lab 广度优先，Gazebo 同层还要按关节名字母序，PyBullet 连 fixed 关节一起编号。',
@@ -70,6 +85,8 @@
       'rules.hint': '这些规则决定了上面的计算结果。点击展开查看依据、注意事项、运行时核对命令，以及各框架根节点四元数的获取方式与分量顺序。',
       'rules.verify': '运行时核对',
       'rules.quat': '根节点四元数',
+      'rules.expandAll': '展开全部',
+      'rules.collapseAll': '收起全部',
 
       'verdict.ok.title': '顺序一致',
       'verdict.ok.desc': '在共有的 {n} 个关节上，所有被比较的框架顺序完全相同。',
@@ -147,13 +164,30 @@
       'chip.na': '不适用',
 
       'footer.disclaimer': '静态推导结果仅供排查，请以运行时打印的关节名列表为准。',
-      'footer.author': '刘冲'
+      'footer.author': '刘冲',
+      'footer.home': '主页',
+      'footer.top': '↑ 顶部'
     },
 
     en: {
       'app.title': 'Robot Joint Order Check Tool Online',
       'app.subtitle': 'Compare URDF / MJCF joint ordering across simulators and frameworks',
-      'ui.theme': 'Toggle theme',
+      'ui.skip': 'Skip to content',
+      'ui.theme': 'Toggle theme (Ctrl+Shift+L)',
+      'nav.load': 'Load',
+      'nav.compare': 'Compare',
+      'nav.rules': 'Rules',
+
+      'hero.kicker': '[00] URDF · MJCF · 8-FRAMEWORK JOINT ORDER',
+      'hero.ctaLoad': 'Load URDF / MJCF',
+      'hero.ctaSample': 'Try Unitree G1 sample',
+      'hero.specimenBadge': 'SILENT MISMATCH',
+      'hero.factFwLabel': 'FRAMEWORKS',
+      'hero.factFwVal': '8 Simulators & ROS 2',
+      'hero.factFmtLabel': 'FORMATS',
+      'hero.factFmtVal': 'URDF · MJCF (.xml)',
+      'hero.factRunLabel': 'RUNTIME',
+      'hero.factRunVal': '100% Local Browser',
 
       'intro.title': 'One model, different frameworks — not necessarily one joint order',
       'intro.lead': 'A URDF <b>defines no joint order of its own</b> — every framework imposes one by its own rule: Isaac Gym depth-first, Isaac Sim / Isaac Lab breadth-first, Gazebo depth-first but with siblings sorted alphabetically, PyBullet numbering fixed joints along with the rest.',
@@ -217,6 +251,8 @@
       'rules.hint': 'These rules drive the results above. Expand for the reasoning, caveats, the command to verify at runtime, and how each framework hands you the root quaternion — w, x, y, z or x, y, z, w.',
       'rules.verify': 'Verify at runtime',
       'rules.quat': 'Root quaternion',
+      'rules.expandAll': 'Expand all',
+      'rules.collapseAll': 'Collapse all',
 
       'verdict.ok.title': 'Orders are consistent',
       'verdict.ok.desc': 'All compared frameworks agree on the order of the {n} shared joints.',
@@ -294,7 +330,9 @@
       'chip.na': 'n/a',
 
       'footer.disclaimer': 'Statically derived — for triage only. Trust the joint names your runtime prints.',
-      'footer.author': 'Chong Liu'
+      'footer.author': 'Chong Liu',
+      'footer.home': 'Homepage',
+      'footer.top': '↑ Top'
     }
   };
 
