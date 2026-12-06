@@ -9,7 +9,7 @@
   <meta name="site-kind" content="tech">
   <title>Robot Joint Order Check Tool Online | 在线机器人关节顺序检查工具</title>
   <meta name="description" content="上传 URDF 或 MuJoCo MJCF，并列比较该机器人在 Isaac Gym、Isaac Sim/Lab、MuJoCo、Genesis、Newton、Gazebo、PyBullet、ros2_control 中的关节顺序，一键发现顺序不一致。">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%230a0b0d'/%3E%3Crect x='1' y='1' width='30' height='30' rx='1' fill='none' stroke='%235ca4ff' stroke-opacity='0.45' stroke-width='1.5'/%3E%3Cpath d='M9 9 L23 16 L9 23' stroke='%235ca4ff' stroke-width='2.2' fill='none' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='9' r='2.8' fill='%23efeff1'/%3E%3Ccircle cx='23' cy='16' r='2.8' fill='%235ca4ff'/%3E%3Ccircle cx='9' cy='23' r='2.8' fill='%23efeff1'/%3E%3C/svg%3E">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/theme-init.js"></script>
@@ -23,12 +23,16 @@
   <div class="header-inner">
     <div class="header-start">
       <a class="site-title" href="#hero" aria-label="Robot Joint Order Check Tool Online">
-        <svg class="site-mark" viewBox="0 0 32 32" aria-hidden="true">
-          <rect x="1" y="1" width="30" height="30" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5"/>
-          <path d="M9 9 L23 16 L9 23" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
-          <circle cx="9" cy="9" r="2.6" fill="var(--ink)"/>
-          <circle cx="23" cy="16" r="2.6" fill="currentColor"/>
-          <circle cx="9" cy="23" r="2.6" fill="var(--ink)"/>
+        <svg class="site-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
+          <path d="M7.5 5.5 V26.5 M24.5 5.5 V26.5" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M10.2 8 H21.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="7.5" cy="8" r="2.2" stroke="currentColor" stroke-width="2"/>
+          <circle cx="24.5" cy="8" r="2.2" stroke="currentColor" stroke-width="2"/>
+          <path d="M10.2 16 L21.8 24 M10.2 24 L21.8 16" class="site-mark-accent-stroke" stroke-width="2.1" stroke-linecap="round"/>
+          <circle cx="7.5" cy="16" r="2.2" class="site-mark-accent-dot"/>
+          <circle cx="7.5" cy="24" r="2.2" stroke="currentColor" stroke-width="2"/>
+          <circle cx="24.5" cy="16" r="2.2" stroke="currentColor" stroke-width="2"/>
+          <circle cx="24.5" cy="24" r="2.2" class="site-mark-accent-dot"/>
         </svg>
         <span class="site-title-text">
           <strong>Robot Joint Order Check Tool Online<span class="site-title-zh"> | 在线机器人关节顺序检查工具</span></strong>
@@ -271,10 +275,11 @@
           <div class="seg" role="tablist">
             <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-view="byindex" data-i18n="table.byIndex">按序号</button>
             <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="byjoint" data-i18n="table.byJoint">按关节</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="visual" data-i18n="table.visual">可视化</button>
           </div>
         </div>
 
-        <p class="legend-bar">
+        <p class="legend-bar" id="tableLegend">
           <span class="legend-item"><span class="legend-swatch legend-ok"></span><span data-i18n="table.legendOk">与参照一致</span></span>
           <span class="legend-item"><span class="legend-swatch legend-bad"></span><span data-i18n="table.legendBad">与参照不一致</span></span>
           <span class="legend-item"><span class="legend-swatch legend-shift"></span><span data-i18n="table.legendShift">顺序一致但因关节集合不同而错位</span></span>
@@ -282,6 +287,7 @@
         </p>
 
         <div class="table-scroll" id="tableWrap" tabindex="0" role="region" aria-labelledby="compareTableHeading"></div>
+        <div class="visual-wrap" id="visualWrap" hidden></div>
       </div>
     </section>
 
